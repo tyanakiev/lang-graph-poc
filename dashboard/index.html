@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisconsin Flood Monitor Control Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-droplet logo-icon"></i>
+                <h2>WI-FloodNet</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="live"><i class="fa-solid fa-chart-line"></i> Control Room</button>
+                <button class="nav-item" data-tab="history"><i class="fa-solid fa-history"></i> Historical Runs</button>
+                <button class="nav-item" data-tab="map"><i class="fa-solid fa-map-location-dot"></i> Gauge Locations</button>
+            </nav>
+            
+            <div class="system-status">
+                <div class="status-header">
+                    <span>API Server Status</span>
+                    <span class="pulse-indicator active"></span>
+                </div>
+                <div class="api-time">Connected</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Wisconsin River Flood Monitor</h1>
+                <div class="actions">
+                    <button class="btn btn-primary" id="btn-run-monitor">
+                        <i class="fa-solid fa-play"></i> Run Telemetry Agent
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab: Live Room -->
+            <section id="tab-live" class="tab-panel active">
+                <!-- Trigger Progress Info Overlay -->
+                <div class="progress-bar-container" id="progress-container" style="display: none;">
+                    <div class="progress-info">
+                        <span id="progress-text">Orchestrator Workflow Running...</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Aggregated Score Summary Indicators -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon val-normal"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="metric-details">
+                            <h3>Overall State</h3>
+                            <p class="metric-value" id="system-overall-risk">NORMAL</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon val-watch"><i class="fa-solid fa-water"></i></div>
+                        <div class="metric-details">
+                            <h3>Monitored Gauges</h3>
+                            <p class="metric-value" id="total-gauges-count">8 Sites</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon val-warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="metric-details">
+                            <h3>Active Alerts</h3>
+                            <p class="metric-value" id="active-alerts-count">0 Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Layout splits -->
+                <div class="layout-grid">
+                    <!-- Gauge Grid Panel -->
+                    <div class="gauge-display-container">
+                        <div class="section-title">
+                            <h2>Telemetry Channels</h2>
+                            <span class="subtitle">Wisconsin major channels close to towns</span>
+                        </div>
+                        <div class="river-grid" id="river-cards-grid">
+                            <!-- Cards dynamically generated -->
+                            <div class="loading-state">Click "Run Telemetry Agent" above to initialize data collection.</div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts sidepanel -->
+                    <div class="alerts-sidepanel">
+                        <div class="section-title">
+                            <h2>Active Warnings</h2>
+                        </div>
+                        <div class="alerts-list" id="alerts-log">
+                            <div class="empty-alerts">
+                                <i class="fa-solid fa-circle-check empty-icon"></i>
+                                <p>All monitored Wisconsin corridors currently normal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: History -->
+            <section id="tab-history" class="tab-panel">
+                <div class="section-title">
+                    <h2>Archived Workflow Reports</h2>
+                </div>
+                <div class="history-list card" id="history-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Analysis Date</th>
+                                <th>Monitored Sites</th>
+                                <th>Overall Severity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-rows">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab: Map -->
+            <section id="tab-map" class="tab-panel">
+                <div class="section-title">
+                    <h2>Gauge Coordinate Boundaries</h2>
+                </div>
+                <div class="card map-fallback-card">
+                    <i class="fa-solid fa-earth-americas map-icon"></i>
+                    <h3>Interactive GIS View</h3>
+                    <p>Below is the geographic spatial positioning of our telemetry stations near core cities.</p>
+                    <div class="station-coordinates-list" id="map-coordinates-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+<script src="app.js"></script>
+</html>
